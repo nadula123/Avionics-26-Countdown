@@ -600,26 +600,36 @@ body::before{
 const targetDate =
 new Date("June 11, 2026 13:30:00").getTime();
 
-const startDate =
-new Date("January 1, 2026 00:00:00").getTime();
-
 function updateCountdown(){
 
     const now = new Date().getTime();
 
     const distance = targetDate - now;
 
-    const total =
-    targetDate - startDate;
+    const tenDays =
+10 * 24 * 60 * 60 * 1000;
 
-    const elapsed =
-    now - startDate;
+const journeyStart =
+targetDate - tenDays;
 
-    const progress =
-    Math.min((elapsed / total) * 100,100);
+let progress;
 
-   document.getElementById("journeyBalloon").style.left =
-   progress + "%";
+if(now <= journeyStart){
+
+    progress = 0;
+
+}else if(now >= targetDate){
+
+    progress = 100;
+
+}else{
+
+    progress =
+    ((now - journeyStart) / tenDays) * 100;
+}
+
+document.getElementById("journeyBalloon").style.left =
+progress + "%";
 
     if(distance <= 0){
 
