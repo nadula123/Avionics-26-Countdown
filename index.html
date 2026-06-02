@@ -1,119 +1,699 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Countdown</title>
+
+<title>AVIONICS '26 Countdown</title>
+
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
 
 <style>
-    *{
-        margin:0;
-        padding:0;
-        box-sizing:border-box;
-        font-family:Arial, sans-serif;
+
+@font-face {
+    font-family: 'Gebuk';
+    src: url('Gebuk.otf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    min-height:100vh;
+    overflow:hidden;
+    color:white;
+
+    background:
+    radial-gradient(circle at top right,
+    rgba(77,166,255,.25),
+    transparent 35%),
+
+    radial-gradient(circle at bottom left,
+    rgba(77,166,255,.15),
+    transparent 40%),
+
+    linear-gradient(
+    180deg,
+    #07101d 0%,
+    #041126 40%,
+    #01050d 100%);
+}
+
+/* Stars */
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+
+    background-image:
+    radial-gradient(white 1px, transparent 1px),
+    radial-gradient(white 1px, transparent 1px);
+
+    background-size:120px 120px;
+    background-position:0 0,60px 60px;
+
+    opacity:.12;
+    pointer-events:none;
+}
+
+/* Watermark Logo */
+
+.watermark{
+    position:fixed;
+
+    top:58%;
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+    width:min(120vw,1200px);
+
+    opacity:.05;
+
+    filter:
+        grayscale(100%)
+        brightness(2)
+        drop-shadow(0 0 30px #4da6ff);
+
+    pointer-events:none;
+    user-select:none;
+
+    z-index:1;
+
+    animation:floatLogo 12s ease-in-out infinite;
+}
+
+@keyframes floatLogo{
+    0%,100%{
+        transform:translate(-50%,-50%);
     }
 
-    body{
-        height:100vh;
-        display:flex;
-        justify-content:center;
-        align-items:center;
-        background:linear-gradient(135deg,#021024,#052659,#5483B3);
-        color:white;
-    }
-
-    .container{
-        text-align:center;
-        padding:30px;
-        border-radius:20px;
-        background:rgba(255,255,255,0.08);
-        backdrop-filter:blur(10px);
-        box-shadow:0 0 25px rgba(84,131,179,0.4);
-    }
-
-    h1{
-        margin-bottom:20px;
-        font-size:2rem;
-    }
-
-    #countdown{
-        display:flex;
-        gap:15px;
-        justify-content:center;
-        flex-wrap:wrap;
-    }
-
-    .box{
-        min-width:90px;
-        padding:15px;
-        border-radius:15px;
-        background:rgba(255,255,255,0.12);
-    }
-
-    .number{
-        font-size:2rem;
-        font-weight:bold;
-    }
-
-    .label{
-        font-size:0.9rem;
-        opacity:0.8;
-    }
-</style>
-</head>
-<body>
-
-<div class="container">
-    <h1>Countdown To Avionics '26 </h1>
-
-    <div id="countdown">
-        <div class="box">
-            <div class="number" id="days">0</div>
-            <div class="label">Days</div>
-        </div>
-
-        <div class="box">
-            <div class="number" id="hours">0</div>
-            <div class="label">Hours</div>
-        </div>
-
-        <div class="box">
-            <div class="number" id="minutes">0</div>
-            <div class="label">Minutes</div>
-        </div>
-
-        <div class="box">
-            <div class="number" id="seconds">0</div>
-            <div class="label">Seconds</div>
-        </div>
-    </div>
-</div>
-
-<script>
-const targetDate = new Date("June 11, 2026 13:30:00").getTime();
-
-function updateCountdown() {
-    const now = new Date().getTime();
-    const distance = targetDate - now;
-
-    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-    document.getElementById("days").innerText = days;
-    document.getElementById("hours").innerText = hours;
-    document.getElementById("minutes").innerText = minutes;
-    document.getElementById("seconds").innerText = seconds;
-
-    if (distance < 0) {
-        document.querySelector(".container").innerHTML =
-            "<h1>The Day Has Arrived 🎉</h1>";
+    50%{
+        transform:translate(-50%,-52%);
     }
 }
 
-setInterval(updateCountdown, 1000);
+/* Main Container */
+
+.container{
+    min-height:100vh;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+
+    padding:20px;
+
+    position:relative;
+    z-index:10;
+}
+
+/* Title */
+
+.title{
+    font-family:'Gebuk', sans-serif;
+
+    font-size:clamp(4rem,12vw,6rem);
+
+    font-weight:normal;
+
+    letter-spacing:0px;
+
+    text-transform:uppercase;
+
+    text-shadow:
+        0 0 5px rgba(255,255,255,.9),
+        0 0 15px #4da6ff,
+        0 0 35px #4da6ff,
+        0 0 70px #4da6ff;
+}
+
+.year{
+    color:#9fd0ff;
+}
+
+.tagline{
+    margin-top:10px;
+
+    font-size:.9rem;
+
+    letter-spacing:8px;
+
+    opacity:.9;
+}
+
+.status{
+    margin-top:18px;
+
+    color:#9fd0ff;
+
+    letter-spacing:3px;
+
+    font-size:.8rem;
+
+    opacity:.8;
+}
+
+/* Countdown */
+
+#countdown{
+    width:100%;
+    max-width:700px;
+
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+
+    gap:12px;
+
+    margin-top:35px;
+}
+
+.card{
+
+    backdrop-filter:blur(25px);
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(255,255,255,.12),
+            rgba(255,255,255,.04)
+        );
+
+    border:1px solid rgba(255,255,255,.15);
+
+    border-radius:20px;
+
+    padding:20px 10px;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,.3),
+        0 0 20px rgba(77,166,255,.15);
+
+    transition:.3s ease;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+
+    box-shadow:
+        0 15px 35px rgba(0,0,0,.35),
+        0 0 25px rgba(77,166,255,.3);
+}
+
+.number{
+    font-size:clamp(2.2rem,7vw,3.5rem);
+
+    font-weight:700;
+
+    text-shadow:
+        0 0 10px #57b4ff,
+        0 0 20px #57b4ff;
+}
+
+.label{
+    margin-top:5px;
+
+    font-size:.8rem;
+
+    letter-spacing:2px;
+
+    opacity:.8;
+}
+
+/* Progress Bar */
+
+.progress-container{
+
+    width:100%;
+    max-width:700px;
+
+    height:8px;
+
+    margin-top:25px;
+
+    background:rgba(255,255,255,.08);
+
+    border-radius:999px;
+
+    overflow:hidden;
+}
+
+.progress-bar{
+
+    width:0%;
+    height:100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            #4da6ff,
+            #9fd0ff
+        );
+
+    box-shadow:
+        0 0 20px #4da6ff;
+
+    transition:width 1s linear;
+}
+
+/* Event Details */
+
+.event-box{
+
+    width:100%;
+    max-width:650px;
+
+    margin-top:35px;
+
+    backdrop-filter:blur(20px);
+
+    background:rgba(255,255,255,.06);
+
+    border:1px solid rgba(255,255,255,.1);
+
+    border-radius:22px;
+
+    padding:24px;
+}
+
+.event-title{
+    font-size:1.15rem;
+    font-weight:600;
+}
+
+.event-sub{
+    margin-top:8px;
+    opacity:.8;
+}
+
+.event-date{
+    margin-top:15px;
+
+    color:#9fd0ff;
+    font-weight:600;
+}
+
+/* Journey */
+
+.journey-container{
+
+    width:100%;
+    max-width:700px;
+
+    margin-top:25px;
+}
+
+.journey-labels{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    color:#9fd0ff;
+
+    font-family:'League Spartan',sans-serif;
+
+    font-size:1.2rem;
+
+    margin-bottom:12px;
+}
+
+.journey-track{
+
+    position:relative;
+
+    height:55px;
+}
+
+.journey-line{
+    display:none;
+}
+
+.journey-balloon{
+
+    position:absolute;
+
+    top:50%;
+
+    left:0;
+
+    width:45px;
+
+    transform:translate(-50%,-50%);
+
+    filter:
+    drop-shadow(0 0 10px #4da6ff);
+
+    transition:left 1s linear;
+}
+
+.tear-line{
+
+    width:100%;
+    max-width:700px;
+
+    border-top:2px dashed rgba(255,255,255,.12);
+
+    margin:10px 0 30px;
+}
+
+/* Boarding Pass */
+
+.pass-details{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:15px;
+
+    text-align:center;
+}
+
+.pass-details label{
+
+    display:block;
+
+    font-size:.7rem;
+
+    letter-spacing:2px;
+
+    opacity:.65;
+}
+
+.pass-details p{
+
+    margin-top:8px;
+
+    font-size:1.05rem;
+
+    font-weight:600;
+
+    color:#9fd0ff;
+}
+
+.venue{
+
+    margin-top:20px;
+
+    line-height:1.8;
+
+    letter-spacing:2px;
+
+    color:#d8ecff;
+}
+
+.theme-line{
+
+    margin-top:20px;
+
+    color:#9fd0ff;
+
+    letter-spacing:4px;
+
+    font-size:.8rem;
+}
+
+/* Footer */
+
+.footer{
+
+    margin-top:25px;
+
+    font-size:.85rem;
+
+    opacity:.8;
+}
+
+.footer span{
+    display:block;
+
+    margin-top:5px;
+
+    letter-spacing:2px;
+}
+
+/* Mobile */
+
+@media(max-width:600px){
+
+    .container{
+        justify-content:flex-start;
+        padding-top:10vh;
+    }
+
+    .title{
+        font-size:3.6rem;
+    }
+
+    .tagline{
+        letter-spacing:4px;
+        font-size:.75rem;
+    }
+
+    .status{
+        font-size:.7rem;
+    }
+
+    #countdown{
+        gap:8px;
+    }
+
+    .card{
+        padding:15px 5px;
+    }
+
+    .event-box{
+        margin-top:25px;
+    }
+
+    .watermark{
+        width:170vw;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<img src="wing-logo.png" class="watermark" alt="Aviation Club Logo">
+
+<div class="container">
+
+    <h1 class="title">
+        AVIONICS <span class="year">'26</span>
+    </h1>
+
+    <div class="tagline">
+        STEP INTO CURIOSITY
+    </div>
+
+    <div class="status">
+        COUNTDOWN TO THE ANNUAL AVIATION DAY 
+    </div>
+
+    <div id="countdown">
+
+        <div class="card">
+            <div class="number" id="days">00</div>
+            <div class="label">DAYS</div>
+        </div>
+
+        <div class="card">
+            <div class="number" id="hours">00</div>
+            <div class="label">HOURS</div>
+        </div>
+
+        <div class="card">
+            <div class="number" id="minutes">00</div>
+            <div class="label">MINUTES</div>
+        </div>
+
+        <div class="card">
+            <div class="number" id="seconds">00</div>
+            <div class="label">SECONDS</div>
+        </div>
+
+    </div>
+
+    <div class="journey-container">
+
+    <div class="journey-labels">
+        <span>AVI</span>
+        <span>KUL</span>
+    </div>
+
+    <div class="journey-track">
+
+        <div class="journey-line"></div>
+
+        <img
+            src="balloon.png"
+            class="journey-balloon"
+            id="journeyBalloon"
+            alt="Balloon">
+
+    </div>
+
+</div>
+
+<div class="tear-line"></div>
+
+<div class="event-box">
+
+    <div class="pass-details">
+
+        <div>
+            <label>FLIGHT</label>
+            <p>AVI-KUL</p>
+        </div>
+
+        <div>
+            <label>DATE</label>
+            <p>11 JUN 2026</p>
+        </div>
+
+        <div>
+            <label>TIME</label>
+            <p>1330H</p>
+        </div>
+
+        <div>
+            <label>GATE</label>
+            <p>C2</p>
+        </div>
+
+    </div>
+
+    <div class="venue">
+        CINGOLANI MEMORIAL HALL<br>
+        ST. SYLVESTER'S COLLEGE
+    </div>
+
+</div>
+
+    <div class="footer">
+        Proudly Presented By
+        <span>Aviation Club of St. Sylvester's College, Kandy</span>
+    </div>
+
+</div>
+
+<script>
+
+const targetDate =
+new Date("June 11, 2026 13:30:00").getTime();
+
+const startDate =
+new Date("January 1, 2026 00:00:00").getTime();
+
+function updateCountdown(){
+
+    const now = new Date().getTime();
+
+    const distance = targetDate - now;
+
+    const total =
+    targetDate - startDate;
+
+    const elapsed =
+    now - startDate;
+
+    const progress =
+    Math.min((elapsed / total) * 100,100);
+
+   document.getElementById("journeyBalloon").style.left =
+   progress + "%";
+
+    if(distance <= 0){
+
+        clearInterval(timer);
+
+        document.body.innerHTML = `
+        <div style="
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+            background:#041126;
+            color:white;
+            font-family:Poppins,sans-serif;
+            text-align:center;
+        ">
+            <div>
+                <h1 style="
+                    font-family:'League Spartan',sans-serif;
+                    font-size:4rem;
+                    text-shadow:
+                    0 0 10px #4da6ff,
+                    0 0 30px #4da6ff;">
+                    AVIONICS '26
+                </h1>
+
+                <p style="
+                    margin-top:10px;
+                    letter-spacing:5px;
+                    color:#9fd0ff;">
+                    HAS ARRIVED
+                </p>
+            </div>
+        </div>`;
+        return;
+    }
+
+    const days =
+    Math.floor(distance / (1000 * 60 * 60 * 24));
+
+    const hours =
+    Math.floor(
+        (distance % (1000 * 60 * 60 * 24))
+        / (1000 * 60 * 60)
+    );
+
+    const minutes =
+    Math.floor(
+        (distance % (1000 * 60 * 60))
+        / (1000 * 60)
+    );
+
+    const seconds =
+    Math.floor(
+        (distance % (1000 * 60))
+        / 1000
+    );
+
+    document.getElementById("days").textContent =
+    days.toString().padStart(2,"0");
+
+    document.getElementById("hours").textContent =
+    hours.toString().padStart(2,"0");
+
+    document.getElementById("minutes").textContent =
+    minutes.toString().padStart(2,"0");
+
+    document.getElementById("seconds").textContent =
+    seconds.toString().padStart(2,"0");
+}
+
 updateCountdown();
+
+const timer =
+setInterval(updateCountdown,1000);
+
 </script>
 
 </body>
